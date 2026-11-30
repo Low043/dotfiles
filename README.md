@@ -33,7 +33,13 @@ Managed using [GNU Stow](https://www.gnu.org/software/stow/).
    ./sddm-config.sh
    ```
 
-4. **Apply configurations:**
+4. **Configure zram (compressed swap in RAM):**
+   Installs `zram-generator` and copies the configs from `system/zram/` to `/etc`.
+   ```bash
+   ./zram.sh
+   ```
+
+5. **Apply configurations:**
    Run stow for the packages you want to install (e.g., `hypr`, `kitty`, `zsh`):
    ```bash
    stow hypr
