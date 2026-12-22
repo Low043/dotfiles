@@ -1,7 +1,6 @@
 # DO NOT EDIT! This file will be overwritten by nwg-look.
 # Any customization should be done in ~/.gtkrc-2.0.mine instead.
 
-include "/home/low/.gtkrc-2.0.mine"
 gtk-theme-name="Flat-Remix-GTK-Green-Dark"
 gtk-icon-theme-name="Flat-Remix-Green-Dark"
 gtk-font-name="Adwaita Sans 11"

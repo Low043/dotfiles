@@ -14,6 +14,16 @@ hl.config({
     },
 })
 
+---------------------
+---- MY PROGRAMS ----
+---------------------
+
+-- Set programs that you use
+local wallpaper   = "cat-swamp.mp4" -- filename in /usr/share/wallpapers/, full path, or "" to disable
+local menu        = "~/.config/rofi/launcher.sh"
+local terminal    = "kitty"
+local fileManager = "nemo"
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -26,23 +36,6 @@ hl.monitor({
     scale    = 1,
 })
 
-hl.monitor({
-    output   = "HDMI-A-2",
-    mode     = "1600x1200",
-    position = "auto",
-    scale    = 1,
-    mirror   = "eDP-1",
-})
-
----------------------
----- MY PROGRAMS ----
----------------------
-
--- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "nemo"
-local menu        = "~/.dotfiles/rofi/.config/rofi/launcher.sh"
-
 -------------------
 ---- AUTOSTART ----
 -------------------
@@ -51,7 +44,9 @@ local menu        = "~/.dotfiles/rofi/.config/rofi/launcher.sh"
 -- Equivalente ao antigo exec-once.
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
-    hl.exec_cmd("~/.config/hypr/scripts/start-wallpaper.sh")
+    if wallpaper ~= "" then
+        hl.exec_cmd('~/.config/hypr/scripts/start-wallpaper.sh "' .. wallpaper .. '"')
+    end
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
@@ -241,13 +236,6 @@ hl.gesture({
     action    = "workspace",
 })
 
--- Example per-device config
--- See https://wiki.hypr.land/configuring/core/devices/ for more
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
@@ -284,6 +272,7 @@ end
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + O",         hl.dsp.workspace.toggle_special("openbot"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -329,3 +318,9 @@ hl.window_rule({
 --     match = { class = "^(kitty)$", title = "^(kitty)$" },
 --     float = true,
 -- })
+
+hl.window_rule({
+    name      = "openbot-background",
+    match     = { class = "^(openbot)$" },
+    workspace = "special:openbot silent",
+})

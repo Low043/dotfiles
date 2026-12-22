@@ -1,3 +1,0 @@
-flat-remix-gtk
-flat-remix-git
-emoji-keyboard-bin

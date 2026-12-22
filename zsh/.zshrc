@@ -62,7 +62,6 @@ source $ZSH/oh-my-zsh.sh
 # Set personal aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias spotify="docker run --rm -v /home/low/Músicas:/music spotdl/spotify-downloader"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -110,8 +109,9 @@ zstyle ':completion:*' tag-order 'directories' 'files' 'commands'
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # Case-insensitive
 
 export PATH="$HOME/.pixi/bin:$PATH"
-export PATH="/home/low/.local/share/pnpm/bin:$PATH"
+export PATH="$HOME/.local/share/pnpm/bin:$PATH"
 export PATH="$HOME/.npm-global/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Secrets (tokens, chaves de API etc.) - não versionado, ver .zshrc.secrets.example
 [[ -f "$HOME/.zshrc.secrets" ]] && source "$HOME/.zshrc.secrets"
