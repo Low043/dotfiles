@@ -55,14 +55,14 @@ Assim, qualquer novo usuário criado com `useradd -m` já nasce com sua própria
 
 ### Wallpapers Animados
 
-Os wallpapers compartilhados ficam em `/usr/share/wallpapers/`.
+Os wallpapers compartilhados ficam em `/usr/share/wallpapers/` (os arquivos em `system/wallpapers/` são copiados para lá automaticamente pelo `./install.sh`).
 
 - **No Hyprland (por usuário):** edite a variável `wallpaper` em `hypr/.config/hypr/hyprland.lua`:
   ```lua
-  local wallpaper = "cat-swamp.mp4" -- nome em /usr/share/wallpapers/, caminho completo, ou "" para desativar
+  local wallpaper = "crimson-bonsai.mp4" -- nome em /usr/share/wallpapers/, caminho completo, ou "" para desativar
   ```
   Se estiver vazio ou o arquivo não existir, o `mpvpaper` simplesmente não é iniciado.
-- **No SDDM (tela de login):** execute `./install.sh --sddm cat-swamp.mp4` (ou sem argumento para usar o valor definido em `hyprland.lua`).
+- **No SDDM (tela de login):** execute `./install.sh --sddm` (usa o valor definido em `hyprland.lua`, ou passe outro arquivo como `./install.sh --sddm outro.mp4`).
 
 ### Segredos (`.zshrc.secrets`)
 
@@ -128,14 +128,14 @@ Every new user created with `useradd -m` automatically starts with their own cen
 
 ### Animated Wallpapers
 
-Shared wallpapers live in `/usr/share/wallpapers/`.
+Shared wallpapers live in `/usr/share/wallpapers/` (files in `system/wallpapers/` are installed there automatically by `./install.sh`).
 
 - **Hyprland (per-user):** edit the `wallpaper` variable in `hypr/.config/hypr/hyprland.lua`:
   ```lua
-  local wallpaper = "cat-swamp.mp4" -- filename in /usr/share/wallpapers/, full path, or "" to disable
+  local wallpaper = "crimson-bonsai.mp4" -- filename in /usr/share/wallpapers/, full path, or "" to disable
   ```
   If left empty or the file does not exist, `mpvpaper` is not started.
-- **SDDM (login screen):** run `./install.sh --sddm cat-swamp.mp4` (or omit the argument to use the value from `hyprland.lua`).
+- **SDDM (login screen):** run `./install.sh --sddm` (uses the value from `hyprland.lua`, or pass another file like `./install.sh --sddm other.mp4`).
 
 ### Secrets (`.zshrc.secrets`)
 

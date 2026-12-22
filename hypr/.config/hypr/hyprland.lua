@@ -19,7 +19,7 @@ hl.config({
 ---------------------
 
 -- Set programs that you use
-local wallpaper   = "cat-swamp.mp4" -- filename in /usr/share/wallpapers/, full path, or "" to disable
+local wallpaper   = "crimson-bonsai.mp4" -- filename in /usr/share/wallpapers/, full path, or "" to disable
 local menu        = "~/.config/rofi/launcher.sh"
 local terminal    = "kitty"
 local fileManager = "nemo"

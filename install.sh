@@ -95,7 +95,7 @@ Examples:
   ./install.sh core shell          Install only the 'core' and 'shell' categories
   ./install.sh --all               Full non-interactive setup
   ./install.sh --stow              Only symlink dotfiles for current user
-  ./install.sh --sddm cat-swamp.mp4  Configure SDDM with a specific wallpaper
+  ./install.sh --sddm crimson-bonsai.mp4  Configure SDDM with a specific wallpaper
   ./install.sh --skel              Only update /etc/skel/.dotfiles for new users
 EOF
 }
@@ -299,6 +299,34 @@ get_default_wallpaper() {
     sed -nE 's/^[[:space:]]*local[[:space:]]+wallpaper[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/p' "$lua_file" | head -n1
 }
 
+install_wallpapers() {
+    local src_dir="${SCRIPT_DIR}/system/wallpapers"
+    local dst_dir="/usr/share/wallpapers"
+    [[ -d "$src_dir" ]] || return 0
+
+    local pending=()
+    local file name
+    for file in "${src_dir}"/*; do
+        [[ -f "$file" ]] || continue
+        name="$(basename "$file")"
+        if ! cmp -s "$file" "${dst_dir}/${name}" 2>/dev/null; then
+            pending+=("$file")
+        fi
+    done
+
+    if (( ${#pending[@]} == 0 )); then
+        return 0
+    fi
+
+    echo -e "\n${GREEN}==> Installing shared wallpapers to ${dst_dir}/...${NC}"
+    sudo mkdir -p "$dst_dir"
+    for file in "${pending[@]}"; do
+        name="$(basename "$file")"
+        sudo install -Dm644 "$file" "${dst_dir}/${name}"
+        echo -e "  ${GREEN}Installed:${NC} ${name}"
+    done
+}
+
 configure_sddm() {
     local mode="$1"
     local entry="${2:-}"
@@ -373,14 +401,14 @@ configure_sddm() {
     sudo mkdir -p "${theme_path}/Themes" "${theme_path}/Backgrounds"
     sudo install -Dm644 "$wallpaper_src" "${theme_path}/Backgrounds/${wallpaper_name}"
 
-    if [[ -f "${SCRIPT_DIR}/sddm/custom" ]]; then
-        sudo install -Dm644 "${SCRIPT_DIR}/sddm/custom" "${theme_path}/Themes/custom"
-        sudo sed -i "s|^Background=.*|Background=\"Backgrounds/${wallpaper_name}\"|" "${theme_path}/Themes/custom"
+    if [[ -f "${SCRIPT_DIR}/sddm/theme.conf" ]]; then
+        sudo install -Dm644 "${SCRIPT_DIR}/sddm/theme.conf" "${theme_path}/Themes/theme.conf"
+        sudo sed -i "s|^Background=.*|Background=\"Backgrounds/${wallpaper_name}\"|" "${theme_path}/Themes/theme.conf"
 
         if grep -q "^ConfigFile=" "${theme_path}/metadata.desktop"; then
-            sudo sed -i 's|^ConfigFile=.*|ConfigFile=Themes/custom|' "${theme_path}/metadata.desktop"
+            sudo sed -i 's|^ConfigFile=.*|ConfigFile=Themes/theme.conf|' "${theme_path}/metadata.desktop"
         else
-            echo "ConfigFile=Themes/custom" | sudo tee -a "${theme_path}/metadata.desktop" > /dev/null
+            echo "ConfigFile=Themes/theme.conf" | sudo tee -a "${theme_path}/metadata.desktop" > /dev/null
         fi
     fi
 
@@ -446,6 +474,7 @@ main() {
     fi
 
     if [[ "$mode" == "sddm" ]]; then
+        install_wallpapers
         configure_sddm "$mode" "$sddm_wallpaper"
         exit $?
     fi
@@ -526,6 +555,7 @@ main() {
 
     if [[ "$mode" == "interactive" || "$mode" == "all" ]]; then
         configure_zram "$mode"
+        install_wallpapers
         configure_sddm "$mode"
         run_stow "$mode"
         configure_skel "$mode"
